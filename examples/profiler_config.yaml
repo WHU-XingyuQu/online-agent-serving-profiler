@@ -1,0 +1,24 @@
+profiler:
+  enabled: true
+  output_dir: outputs/profiler
+  record_raw_events: true
+  record_gpu_metrics: true
+  record_kv_events: true
+  generate_figures: true
+  generate_report: true
+  timeline_backend: html
+  kv_bytes_per_token: 512
+  classification:
+    long_tool_threshold_ms: 1000
+    tool_time_ratio_threshold: 0.4
+    context_growth_ratio_threshold: 2.0
+    short_tool_latency_ms: 200
+    min_tool_calls_for_loop: 3
+  segments:
+    system_prompt: ["<system>", "[SYSTEM]"]
+    tool_schema: ["<tools>", "[TOOLS]"]
+    user_instruction: ["<user>", "[USER]"]
+    conversation_history: ["<history>", "[HISTORY]"]
+    retrieved_context: ["<retrieved_docs>", "[CONTEXT]"]
+    tool_observation: ["<observation>", "[OBS]"]
+    agent_scratchpad: ["<scratchpad>", "[SCRATCHPAD]"]
